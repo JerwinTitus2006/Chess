@@ -1,0 +1,40 @@
+{
+  "name": "chess-platform",
+  "version": "1.0.0",
+  "description": "A modern chess platform with AI engine, multiplayer, tournaments, and analysis",
+  "scripts": {
+    "install:all": "npm install && cd client && npm install && cd ../server && npm install && cd ../engine && npm install",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\" \"npm run dev:engine\"",
+    "dev:client": "cd client && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "dev:engine": "cd engine && npm run dev",
+    "build": "cd client && npm run build",
+    "build:docker": "docker-compose build",
+    "start": "docker-compose up",
+    "start:prod": "docker-compose -f docker-compose.prod.yml up -d",
+    "test": "npm run test:client && npm run test:server",
+    "test:client": "cd client && npm test",
+    "test:server": "cd server && npm test",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5"
+  },
+  "keywords": [
+    "chess",
+    "multiplayer",
+    "stockfish",
+    "tournament",
+    "ai",
+    "analysis"
+  ],
+  "author": "Chess Platform Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/chess-platform.git"
+  }
+}
